@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <link href="images/logo.png" rel="icon">
+  <title>Admin Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/adminpage.css"> 
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      // Hide all divs initially
+      $(".content > div").hide();
+
+      // Show the first div by default
+      $(".content > div:first").show();
+
+      // Handle click events on sidebar links
+      $(".sidebar a").click(function(e) {
+        e.preventDefault();
+
+        // Remove the "active" class from all links
+        $(".sidebar a").removeClass("active");
+
+        // Add the "active" class to the clicked link
+        $(this).addClass("active");
+
+        // Hide all divs
+        $(".content > div").hide();
+
+        // Get the target div ID from the clicked link's href
+        var targetDivID = $(this).attr("href");
+
+        // Show the corresponding div based on the target div ID
+        $(targetDivID).show();
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <header>BloodBank</header>
+    <a href="#doners" class="active">
+      <i class="fas fa-hand-holding-heart"></i>
+      <span>Donors</span>
+    </a>
+    <a href="#volunteers">
+      <i class="fas fa-hand-holding-medical"></i>
+      <span>Volunteers</span>
+    </a>
+    <a href="#needers">
+      <i class="fas fa-hand-holding-medical"></i>
+      <span>Needers</span>
+    </a>
+    <a href="#messages">
+      <i class="far fa-envelope"></i>
+      <span>messages</span>
+    </a>
+    <a href="#signout">
+      <i class="fas fa-arrow-right"></i>
+      <span>signout</span>
+    </a>
+  </div>
+  <div class="content">
+    <div class="doners" id="doners">
+      <h3>Doners</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">N</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">phone</th>
+            <th scope="col">Bloodtype</th>
+            <th scope="col">Donate date</th>
+            <th scope="col">City</th>
+            <th scope="col">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>Loay</td>
+            <td>loay@gmail.com</td>
+            <td>0123456789</td>
+            <td>A+</td>
+            <td>12/6/2023</td>
+            <td>القاهرة</td>
+            <td><button type="button" class="btn btn-success">Done</button></td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>Baraa</td>
+            <td>Baraa@gmail.com</td>
+            <td>0123456789</td>
+            <td>AB+</td>
+            <td>18/5/2023</td>
+            <td>الجيزة</td>
+            <td><button type="button" class="btn btn-success">Done</button></td>
+          </tr>
+         
+        </tbody>
+      </table>
+      
+    </div>
+    <div class="volunteers" id="volunteers">
+      <h3>Volunteers</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">N</th>
+            <th scope="col">Name</th>
+            <th scope="col">phone</th>
+            <th scope="col">Bloodtype</th>
+            <th scope="col">City</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>Ahmed mohamed</td>
+            <td>0123456789</td>
+            <td>A+</td>
+            <td>الإسكندرية</td>
+            <td><button type="button" class="btn btn-danger">Delete</button></td>
+          </tr>
+     
+          <tr>
+            <th scope="row">2</th>
+            <td>Ali Mohamed</td>
+            <td>0123456789</td>
+            <td>O+</td>
+            <td>الغربية</td>
+            <td><button type="button" class="btn btn-danger">Delete</button></td>
+          </tr>
+     
+     
+          <tr>
+            <th scope="row">3</th>
+            <td>Hassan Mohamed</td>
+            <td>0123456789</td>
+            <td>AB_</td>
+            <td>القاهرة</td>
+            <td><button type="button" class="btn btn-danger">Delete</button></td>
+          </tr>
+     
+         
+        </tbody>
+      </table>
+    </div>
+    <div class="needers" id="needers">
+      <h3>Needers</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">N</th>
+            <th scope="col">Name</th>
+            <th scope="col">phone</th>
+            <th scope="col">Hospital</th>
+            <th scope="col">Bloodtype</th>
+            <th scope="col">City</th>
+            <th scope="col">Donated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>Asmaa mahmoud</td>
+            <td>0123456789</td>
+            <td>Soaad Kafafy Hospital</td>
+            <td>A+</td>
+            <td>الجيزة</td>
+            <td><button type="button" class="btn btn-primary">Donated</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="messages" id="messages">
+      <h3>Messages</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">N</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Subject</th>
+            <th scope="col">Messages</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>mahmoud</td>
+            <td>mohamed@yahoo.com</td>
+            <td>Suggestion</td>
+            <td>I want to suggest that you be present in hospitals to solve any urgent problems.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

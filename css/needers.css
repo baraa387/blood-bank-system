@@ -1,0 +1,38 @@
+.needers{
+    margin-top: 100px;
+}
+.needers .php-email-form button[type=submit],.bevolunteers .php-email-form button[type=submit] {
+    background: #ff3f62;
+    border: 0;
+    padding: 10px 35px;
+    color: #fff;
+    transition: 0.4s;
+    border-radius: 50px;
+  }
+  .needers .php-email-form button[type=submit]:hover ,.bevolunteers .php-email-form button[type=submit]:hover{
+    background: red;
+  }
+
+  .volunteer{
+    background-color: #ff3f62;
+    padding: 20px;
+    color: white;
+    margin: 50px 0;
+  }
+  .volunteer tr{
+    color: white;
+    text-align: center;
+  }
+  .volunteer thead tr{
+    color: darkred;
+    text-align: center;
+  }
+  .volunteer h2{
+    color: darkred;
+  }
+  .volunteer h2::after{
+    background-color: white;
+  }
+  footer{
+    margin-top: 50px;
+  }
